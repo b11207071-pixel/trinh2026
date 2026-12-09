@@ -85,7 +85,7 @@ dt{color:var(--muted)}dd{margin:0}
   <section class="stage">
     <div class="map"><iframe id="map" title="Google Maps 校園地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     <article class="card" id="card" aria-live="polite"></article>
-    <p class="note">地點依開南大學校園配置圖整理；圖書館開館時間來自校方圖書資訊處網站，其餘開放時間尚待補充。版本：v3（含校園助理）</p>
+    <p class="note">地點依開南大學校園配置圖整理；圖書館開館時間來自校方圖書資訊處網站，其餘開放時間尚待補充。版本：v4（含校園助理）</p>
   </section>
 </main>
 <button class="ai-fab" id="aifab" aria-expanded="false" aria-controls="aipanel">💬 校園助理</button>
@@ -101,7 +101,7 @@ var CAMPUS = "開南大學";
 var PLACES = [
   {id:"gate",img:"images/congtruong.jpg",name:"校門",type:"行政",c:["#4a5560","#7d8a96"],
    intro:"校門位於校園南端，面向新興街，入口旁設有警衛室與車輛出入管制。進門後經過大閘車道與大圓環，就能沿著陽光大道走向校園各棟建築。",hours:"待補充",floor:"地址：桃園市蘆竹區開南路一號；學校電話 (03) 341-2500",q:"校門"},
-  {id:"ns",img:"images/ns.jpg",name:"NS 行政大樓",type:"行政",c:["#0f5c52","#2f8f7f"],
+  {id:"ns",img:"images/NS.jpg",name:"NS 行政大樓",type:"行政",c:["#0f5c52","#2f8f7f"],
    intro:"行政大樓位於陽光大道南端，緊鄰大圓環，是進入校園後最先看到的主要建築。校園地圖標示此處設有餐廳與便利商店，其中 N 棟一樓有 7-ELEVEN，並有無障礙坡道、電梯與廁所；兩側是左溜池與右溜池，周邊也有機車停車場。",hours:"待補充",floor:"N 棟一樓有 7-ELEVEN；周邊有左溜池、右溜池、機車停車場",q:"行政大樓"},
   {id:"a",img:"images/a.jpg",name:"A 至誠樓",type:"教學",c:["#27406b","#4a6fa8"],
    intro:"至誠樓位於陽光大道東側，在卓越樓南邊、離行政大樓較近的位置，與卓越樓、圖書館一起沿著陽光大道排列。地圖標示周邊有機車停車場與無障礙設施。樓下設有餐廳與列印室，方便用餐與列印資料。",hours:"待補充",floor:"樓下有餐廳與列印室；周邊有卓越樓、機車停車場、無障礙設施",q:"至誠樓"},
@@ -109,13 +109,13 @@ var PLACES = [
    intro:"卓越樓位於陽光大道東側，在至誠樓北邊、圖書館南邊，三棟建築沿著陽光大道依序排列。樓下設有停車空間。校內大型活動（如產官學論壇）常在卓越樓國際會議廳舉辦。",hours:"待補充",floor:"樓下有停車空間；內有國際會議廳；鄰近圖書館",q:"卓越樓"},
   {id:"t",img:"images/t.jpg",name:"T 圖書館",type:"圖書",c:["#6b2d3c","#a8546a"],
    intro:"圖書館位於陽光大道北端，從校門沿陽光大道直走到底即可抵達，旁邊設有機車停車場與無障礙設施。開南大學圖書館位於圖書資訊大樓，2005 年 9 月啟用，全館共四層樓，並有無線網路。",hours:"週一至週五 08:30–21:30；考試週週六、週日 08:30–16:30；國定及週末連假閉館",floor:"借還書時間為週一至週五 08:30–21:20；一樓閱覽室自 113 學年度起暫停使用",q:"圖書館"},
-  {id:"m",img:"images/m.jpg",name:"M 學生第一宿舍",type:"宿舍",c:["#9a5a12","#d08a2f"],
+  {id:"m",img:"images/M.jpg",name:"M 學生第一宿舍",type:"宿舍",c:["#9a5a12","#d08a2f"],
    intro:"第一宿舍位於校園西側，與第二宿舍緊鄰，組成宿舍區，東邊是汽車停車場。校園地圖標示宿舍附近設有餐廳與便利商店，生活機能方便。",hours:"待補充",floor:"周邊：餐廳、便利商店、汽車停車場",q:"學生第一宿舍"},
   {id:"w",img:"images/kt.jpg",name:"W 學生第二宿舍",type:"宿舍",c:["#8a4a12","#c47a35"],
    intro:"第二宿舍位於校園西側，緊鄰第一宿舍，北邊是顏文隆國際會議廳。校園地圖標示宿舍附近設有餐廳與便利商店，也有無障礙設施。",hours:"待補充",floor:"周邊：餐廳、便利商店、顏文隆國際會議廳",q:"學生第二宿舍"},
-  {id:"l",img:"images/l.jpg",name:"L 顏文隆國際會議廳",type:"活動",c:["#6b2d5c","#a2548f"],
+  {id:"l",img:"images/L.jpg",name:"L 顏文隆國際會議廳",type:"活動",c:["#6b2d5c","#a2548f"],
    intro:"顏文隆國際會議廳位於校園西側，在永裕體育館南邊、宿舍區北邊。依車輛通行路線圖，這一帶周邊部分道路嚴禁車輛通行與停放，前往時建議步行。",hours:"待補充",floor:"鄰近永裕體育館與宿舍區；周邊部分道路禁止車輛通行",q:"顏文隆國際會議廳"},
-  {id:"y",img:"images/y.jpg",name:"Y 永裕體育館",type:"體育",c:["#2e6b2d","#5aa458"],
+  {id:"y",img:"images/Y.jpg",name:"Y 永裕體育館",type:"體育",c:["#2e6b2d","#5aa458"],
    intro:"永裕體育館位於校園西側，在顏文隆國際會議廳北邊，旁邊有室內投擊場。校園西緣依序有田徑場、棒球場、籃球場與網球場，是校內運動空間集中的區域。",hours:"待補充",floor:"周邊：田徑場、棒球場、籃球場、網球場",q:"永裕體育館"}
 ];
 var types = ["全部"].concat(PLACES.map(function(p){return p.type}).filter(function(t,i,a){return a.indexOf(t)===i}));
